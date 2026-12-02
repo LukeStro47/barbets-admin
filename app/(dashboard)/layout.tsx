@@ -23,15 +23,15 @@ export default async function DashboardLayout({ children }: { children: React.Re
       .filter((d): d is string => !!d)
       .sort()
       .at(-1);
-    const meta = status === 'failing' ? `${openFailures} stuck` : lastRunAt ? formatAgoCompact(lastRunAt) : '—';
+    const meta = status === 'failing' ? `${openFailures} stuck` : lastRunAt ? formatAgoCompact(lastRunAt) : 'never';
     return { pipeline: s.pipeline, status, meta };
   });
 
   return (
-    <div className="flex h-dvh overflow-hidden">
+    <div className="flex min-h-dvh flex-col lg:h-dvh lg:flex-row lg:overflow-hidden">
       <AdminSidebar email={user.email ?? ''} pipelines={pipelines} />
-      <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-10 pt-8 pb-10">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-[22px]">{children}</div>
+      <main className="min-w-0 flex-1 overflow-x-hidden px-4 pt-5 pb-10 sm:px-6 sm:pt-6 lg:overflow-y-auto lg:px-10 lg:pt-8">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-4 sm:gap-[22px]">{children}</div>
       </main>
     </div>
   );

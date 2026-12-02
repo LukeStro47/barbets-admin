@@ -26,35 +26,35 @@ export default async function GroupDetailPage({ params }: { params: Promise<{ id
 
   return (
     <>
-      <Link href="/groups" className="inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-espresso-500 hover:text-espresso-800">
+      <Link href="/groups" className="inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-muted hover:text-ink">
         <CaretLeftIcon className="h-3.5 w-3.5" />
         All groups
       </Link>
 
       <GroupDetailHeader group={detail.data} />
 
-      <div className="grid grid-cols-[1.3fr_1fr] items-start gap-5">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 lg:grid-cols-[1.3fr_1fr]">
         <Card>
           <CardHeader>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Activity, last 90 days</h2>
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Activity, last 90 days</h2>
           </CardHeader>
-          {timeline.error ? <p className="text-sm text-danger-700">{timeline.error}</p> : <GroupActivityTimeline days={timeline.data ?? []} />}
+          {timeline.error ? <p className="text-sm text-alert">{timeline.error}</p> : <GroupActivityTimeline days={timeline.data ?? []} />}
         </Card>
 
         <Card>
           <CardHeader>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Season history</h2>
-            <p className="mt-[3px] text-[12.5px] text-espresso-400">Read straight from each season&apos;s frozen snapshot.</p>
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Season history</h2>
+            <p className="mt-[3px] text-[12.5px] text-faint">Read straight from each season&apos;s frozen snapshot.</p>
           </CardHeader>
-          {seasons.error ? <p className="text-sm text-danger-700">{seasons.error}</p> : <GroupSeasonHistory seasons={seasons.data ?? []} />}
+          {seasons.error ? <p className="text-sm text-alert">{seasons.error}</p> : <GroupSeasonHistory seasons={seasons.data ?? []} />}
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Roster</h2>
+          <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Roster</h2>
         </CardHeader>
-        {roster.error ? <p className="text-sm text-danger-700">{roster.error}</p> : <GroupRoster rows={roster.data ?? []} />}
+        {roster.error ? <p className="text-sm text-alert">{roster.error}</p> : <GroupRoster rows={roster.data ?? []} />}
       </Card>
     </>
   );

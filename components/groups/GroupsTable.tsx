@@ -8,14 +8,14 @@ function formatDate(iso: string): string {
 
 export function GroupsTable({ rows }: { rows: GroupLifecycleRow[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-espresso-400">No private groups yet.</p>;
+    return <p className="text-sm text-faint">No private groups yet.</p>;
   }
 
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-[13px]">
         <thead>
-          <tr className="border-b border-espresso-100 text-[11px] font-bold tracking-[0.1em] text-espresso-400 uppercase">
+          <tr className="border-b border-hairline text-[11px] font-bold tracking-[0.1em] text-faint uppercase">
             <th className="py-2 pr-3">Group</th>
             <th className="px-3 py-2">State</th>
             <th className="px-3 py-2 text-right">Members</th>
@@ -25,9 +25,9 @@ export function GroupsTable({ rows }: { rows: GroupLifecycleRow[] }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.group_id} className="border-b border-espresso-50 last:border-0">
+            <tr key={r.group_id} className="border-b border-row-rule last:border-0">
               <td className="py-2.5 pr-3">
-                <Link href={`/groups/${r.group_id}`} className="font-bold text-espresso-900 hover:text-honey-700">
+                <Link href={`/groups/${r.group_id}`} className="font-bold text-ink hover:text-signal-deep">
                   {r.group_name}
                 </Link>
               </td>
@@ -36,9 +36,9 @@ export function GroupsTable({ rows }: { rows: GroupLifecycleRow[] }) {
                   {GROUP_STATE_LABEL[r.lifecycle_state]}
                 </span>
               </td>
-              <td className="px-3 py-2.5 text-right text-espresso-600">{r.member_count}</td>
-              <td className="px-3 py-2.5 text-right text-espresso-500">{formatDate(r.created_at)}</td>
-              <td className="py-2.5 pl-3 text-right text-danger-700">{r.deletion_scheduled_at ? formatDate(r.deletion_scheduled_at) : '—'}</td>
+              <td className="px-3 py-2.5 text-right text-muted">{r.member_count}</td>
+              <td className="px-3 py-2.5 text-right text-muted">{formatDate(r.created_at)}</td>
+              <td className="py-2.5 pl-3 text-right text-alert">{r.deletion_scheduled_at ? formatDate(r.deletion_scheduled_at) : '—'}</td>
             </tr>
           ))}
         </tbody>

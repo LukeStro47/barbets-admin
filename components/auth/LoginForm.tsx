@@ -6,15 +6,15 @@ import { Button } from '@/components/ui/Button';
 import { TurnstileField } from '@/components/auth/TurnstileField';
 
 const inputClasses =
-  'w-full rounded-2xl border border-[rgba(255,253,249,0.16)] bg-[rgba(255,253,249,0.06)] px-4 py-3.5 text-base text-paper-white focus:border-honey-500 focus:outline-none focus:ring-2 focus:ring-[rgba(232,163,61,0.25)]';
-const labelClasses = 'block text-[11px] font-bold tracking-[0.12em] text-espresso-400 uppercase';
+  'w-full rounded-[14px] border border-hairline bg-surface px-4 py-3.5 text-base text-ink focus:border-2 focus:border-signal focus:shadow-[0_0_0_4px_rgba(45,85,245,0.08)] focus:outline-none';
+const labelClasses = 'block text-[11px] font-bold tracking-[0.12em] text-faint uppercase';
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(signIn, null);
 
   return (
     <form action={formAction} className="flex flex-col gap-3.5">
-      {state?.error && <p className="text-sm text-danger-100">{state.error}</p>}
+      {state?.error && <p className="rounded-[14px] border border-alert-line bg-alert-bg px-3.5 py-2.5 text-sm text-alert">{state.error}</p>}
       <div className="flex flex-col gap-1.5">
         <label className={labelClasses}>Email</label>
         <input type="email" name="email" required autoComplete="email" className={inputClasses} />

@@ -1,7 +1,7 @@
 import type { GroupLifecycleState } from '@/lib/actions/groups';
 import type { UserEngagementSegment } from '@/lib/actions/users';
 
-/** Semantic color per state, separate from the honey accent hue — a scannable
+/** Semantic color per state, separate from the signal-blue accent — a scannable
  *  good/warning/critical read at a glance, not a decorative palette choice. */
 export const GROUP_STATE_LABEL: Record<GroupLifecycleState, string> = {
   new: 'New',
@@ -15,14 +15,14 @@ export const GROUP_STATE_LABEL: Record<GroupLifecycleState, string> = {
 };
 
 export const GROUP_STATE_BADGE: Record<GroupLifecycleState, string> = {
-  new: 'bg-honey-100 text-honey-800',
-  active: 'bg-success-100 text-success-700',
-  cooling: 'bg-honey-100 text-honey-800',
-  stale: 'bg-danger-100 text-danger-700',
-  winding_down: 'bg-espresso-100 text-espresso-600',
-  intermission: 'bg-espresso-100 text-espresso-600',
-  scheduled_for_deletion: 'bg-danger-100 text-danger-700',
-  dormant: 'bg-espresso-50 text-espresso-400',
+  new: 'bg-signal-tint text-signal-deep',
+  active: 'bg-gain-bg text-gain',
+  cooling: 'bg-signal-tint text-signal-deep',
+  stale: 'bg-alert-bg text-alert',
+  winding_down: 'bg-rule text-muted',
+  intermission: 'bg-rule text-muted',
+  scheduled_for_deletion: 'bg-alert-bg text-alert',
+  dormant: 'bg-tile text-faint',
 };
 
 export const USER_SEGMENT_LABEL: Record<UserEngagementSegment, string> = {
@@ -35,10 +35,10 @@ export const USER_SEGMENT_LABEL: Record<UserEngagementSegment, string> = {
 };
 
 export const USER_SEGMENT_BADGE: Record<UserEngagementSegment, string> = {
-  new: 'bg-honey-100 text-honey-800',
-  power: 'bg-success-100 text-success-700',
-  casual: 'bg-espresso-100 text-espresso-600',
-  at_risk: 'bg-honey-100 text-honey-800',
-  dormant: 'bg-espresso-50 text-espresso-400',
-  churned: 'bg-danger-100 text-danger-700',
+  new: 'bg-signal-tint text-signal-deep',
+  power: 'bg-gain-bg text-gain',
+  casual: 'bg-rule text-muted',
+  at_risk: 'bg-signal-tint text-signal-deep',
+  dormant: 'bg-tile text-faint',
+  churned: 'bg-alert-bg text-alert',
 };

@@ -15,12 +15,12 @@ function rampColor(pct: number): string {
 }
 
 function textColorFor(pct: number): string {
-  return pct < 20 ? '#1c130d' : '#fffdf9';
+  return pct < 20 ? '#0c1018' : '#ffffff';
 }
 
 export function GroupRetentionCohortGrid({ rows }: { rows: GroupCohortRow[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-espresso-400">No cohort data yet.</p>;
+    return <p className="text-sm text-faint">No cohort data yet.</p>;
   }
 
   const cohortWeeks = [...new Set(rows.map((r) => r.cohort_week))].sort((a, b) => b.localeCompare(a));
@@ -33,10 +33,10 @@ export function GroupRetentionCohortGrid({ rows }: { rows: GroupCohortRow[] }) {
       <table className="w-full border-separate border-spacing-1 text-xs">
         <thead>
           <tr>
-            <th className="sticky left-0 bg-paper-white px-1 text-left font-semibold text-espresso-500">Cohort</th>
-            <th className="px-1 text-left font-semibold text-espresso-500">Size</th>
+            <th className="sticky left-0 bg-surface px-1 text-left font-semibold text-muted">Cohort</th>
+            <th className="px-1 text-left font-semibold text-muted">Size</th>
             {Array.from({ length: maxOffset + 1 }, (_, i) => (
-              <th key={i} className="px-1 text-center font-semibold text-espresso-500">
+              <th key={i} className="px-1 text-center font-semibold text-muted">
                 W{i}
               </th>
             ))}
@@ -45,11 +45,11 @@ export function GroupRetentionCohortGrid({ rows }: { rows: GroupCohortRow[] }) {
         <tbody>
           {cohortWeeks.map((week) => (
             <tr key={week}>
-              <td className="sticky left-0 whitespace-nowrap bg-paper-white px-1 font-semibold text-espresso-700">{formatCohort(week)}</td>
-              <td className="px-1 text-espresso-500">{sizeByCohort.get(week)}</td>
+              <td className="sticky left-0 whitespace-nowrap bg-surface px-1 font-semibold text-ink">{formatCohort(week)}</td>
+              <td className="px-1 text-muted">{sizeByCohort.get(week)}</td>
               {Array.from({ length: maxOffset + 1 }, (_, offset) => {
                 const cell = byCell.get(`${week}:${offset}`);
-                if (!cell) return <td key={offset} className="rounded-[5px] bg-espresso-50/40 px-1 py-[7px] text-center text-espresso-200">—</td>;
+                if (!cell) return <td key={offset} className="rounded-[5px] bg-wash px-1 py-[7px] text-center text-dash">—</td>;
                 const pct = cell.cohort_size > 0 ? Math.round((cell.active_groups / cell.cohort_size) * 100) : 0;
                 return (
                   <td

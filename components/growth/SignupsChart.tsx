@@ -16,23 +16,23 @@ export function SignupsChart({ data }: { data: SignupDay[] }) {
     <div className="h-56">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#e4d8cc" strokeDasharray="3 3" />
+          <CartesianGrid vertical={false} stroke="#e7eaef" strokeDasharray="3 3" />
           <XAxis
             dataKey="day"
-            tick={{ fontSize: 11, fill: '#8c6f5c' }}
-            axisLine={{ stroke: '#cbb6a2' }}
+            tick={{ fontSize: 11, fill: '#8a929f' }}
+            axisLine={{ stroke: '#cfd6e2' }}
             tickLine={false}
             interval="preserveStartEnd"
             minTickGap={24}
           />
-          <YAxis tick={{ fontSize: 11, fill: '#8c6f5c' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
+          <YAxis tick={{ fontSize: 11, fill: '#8a929f' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
           <Tooltip
-            cursor={{ fill: '#f2eae1' }}
-            contentStyle={{ borderRadius: 12, border: '1px solid #e4d8cc', fontSize: 12 }}
-            labelStyle={{ color: '#3b2a20', fontWeight: 600 }}
+            cursor={{ fill: '#f1f3f7' }}
+            contentStyle={{ borderRadius: 12, border: '1px solid #e7eaef', fontSize: 12 }}
+            labelStyle={{ color: '#0c1018', fontWeight: 600 }}
             formatter={(value) => [value, 'Signups']}
           />
-          <Bar dataKey="signups" fill="#e8a33d" radius={[3, 3, 0, 0]} maxBarSize={18} />
+          <Bar dataKey="signups" fill="#2d55f5" radius={[3, 3, 0, 0]} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>
     </div>

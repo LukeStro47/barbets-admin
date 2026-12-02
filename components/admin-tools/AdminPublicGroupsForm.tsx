@@ -12,10 +12,7 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-const inputClasses =
-  'w-full rounded-xl border border-espresso-200 bg-paper-dim px-3.5 py-[11px] text-[15px] text-espresso-900 focus:border-honey-500 focus:outline-none focus:ring-2 focus:ring-honey-200';
-const selectClasses = `${inputClasses} font-semibold`;
-const labelClasses = 'block text-[11px] font-bold tracking-[0.1em] text-espresso-400 uppercase';
+import { inputClasses, selectClasses, labelClasses } from '@/lib/formStyles';
 
 export interface PublicGroupRow {
   id: string;
@@ -73,9 +70,9 @@ export function CreatePublicGroupForm() {
 
   return (
     <div className="flex flex-col gap-4">
-      {error && <p className="text-sm text-danger-700">{error}</p>}
+      {error && <p className="text-sm text-alert">{error}</p>}
       {unresolvedEmails && (
-        <p className="text-sm text-danger-700">
+        <p className="text-sm text-alert">
           Created, but no account matches: {unresolvedEmails.join(', ')}. They&apos;ll need to sign up first.
         </p>
       )}
@@ -85,7 +82,7 @@ export function CreatePublicGroupForm() {
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className={inputClasses} placeholder="WVU" />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="flex flex-col gap-1.5">
           <label className={labelClasses}>Category</label>
           <select value={category} onChange={(e) => setCategory(e.target.value as 'generic' | 'campus')} className={selectClasses}>
@@ -124,14 +121,14 @@ export function CreatePublicGroupForm() {
           placeholder="one@wvu.edu, another@wvu.edu"
           className={inputClasses}
         />
-        <p className="text-[12.5px] leading-[1.55] text-espresso-400">
+        <p className="text-[12.5px] leading-[1.55] text-faint">
           Assigned instantly, no invite needed. Each has to already have a Barbets account, added as an active member with a moderator
           role right away, with a push about it.
         </p>
       </div>
 
-      <label className="flex items-center justify-between gap-3 rounded-2xl bg-paper-dim px-3.5 py-3">
-        <span className="text-[14.5px] font-semibold text-espresso-800">I&apos;ll moderate this group too</span>
+      <label className="flex items-center justify-between gap-3 rounded-2xl bg-tile px-3.5 py-3">
+        <span className="text-[14.5px] font-semibold text-ink">I&apos;ll moderate this group too</span>
         <Switch checked={selfModerate} onChange={() => setSelfModerate((v) => !v)} />
       </label>
       {selfModerate && (
@@ -163,18 +160,18 @@ export function ManageModeratorsPanel({ group }: { group: PublicGroupRow }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 rounded-2xl bg-paper-dim p-3.5 text-left"
+        className="flex w-full items-center gap-3 rounded-2xl bg-tile p-3.5 text-left"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-espresso-800 text-[15px] font-extrabold text-honey-500">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-ink text-[15px] font-extrabold text-signal">
           {group.name.charAt(0).toUpperCase()}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14.5px] font-bold text-espresso-900">{group.name}</span>
-          <span className="block text-[12.5px] text-espresso-400">
+          <span className="block text-[14.5px] font-bold text-ink">{group.name}</span>
+          <span className="block text-[12.5px] text-faint">
             {capitalize(group.category)} &middot; {group.memberCount} member{group.memberCount === 1 ? '' : 's'}
           </span>
         </span>
-        <span className="shrink-0 text-[12.5px] font-bold text-honey-700">Manage</span>
+        <span className="shrink-0 text-[12.5px] font-bold text-signal-deep">Manage</span>
       </button>
 
       {open && <ManageModeratorsModal group={group} onClose={() => setOpen(false)} />}
@@ -219,28 +216,28 @@ function ManageModeratorsModal({ group, onClose }: { group: PublicGroupRow; onCl
 
   return (
     <Modal onClose={onClose}>
-      <p className="font-display text-lg font-extrabold tracking-[-0.015em] text-espresso-950">{group.name}</p>
-      <p className="text-sm text-espresso-500">
+      <p className="font-display text-lg font-extrabold tracking-[-0.015em] text-ink">{group.name}</p>
+      <p className="text-sm text-muted">
         {group.memberCount} user{group.memberCount === 1 ? '' : 's'} · {capitalize(group.category)}
       </p>
-      {error && <p className="text-sm text-danger-700">{error}</p>}
+      {error && <p className="text-sm text-alert">{error}</p>}
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-espresso-500">Moderators</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide text-muted">Moderators</label>
         {candidates === null ? (
-          <p className="text-sm text-espresso-400">Loading…</p>
+          <p className="text-sm text-faint">Loading…</p>
         ) : moderators.length === 0 ? (
-          <p className="text-sm text-espresso-400">Nobody yet — add one below.</p>
+          <p className="text-sm text-faint">Nobody yet — add one below.</p>
         ) : (
-          <div className="divide-y divide-espresso-50 rounded-xl border border-espresso-100">
+          <div className="divide-y divide-row-rule rounded-xl border border-hairline">
             {moderators.map((m) => (
               <div key={m.user_id} className="flex items-center justify-between gap-2 px-3 py-2">
-                <span className="text-sm font-semibold text-espresso-800">@{m.nickname}</span>
+                <span className="text-sm font-semibold text-ink">@{m.nickname}</span>
                 <button
                   type="button"
                   disabled={isPending}
                   onClick={() => setModerator(m.user_id, false)}
-                  className="rounded-full border border-espresso-200 px-3 py-1 text-xs font-semibold text-espresso-600"
+                  className="rounded-[11px] border border-edge px-3 py-1 text-xs font-semibold text-muted"
                 >
                   Remove moderator
                 </button>
@@ -251,21 +248,21 @@ function ManageModeratorsModal({ group, onClose }: { group: PublicGroupRow; onCl
       </div>
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-espresso-500">Add a moderator</label>
+        <label className="block text-xs font-semibold uppercase tracking-wide text-muted">Add a moderator</label>
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by nickname…" className={inputClasses} />
         {query.trim() && (
-          <div className="divide-y divide-espresso-50 rounded-xl border border-espresso-100">
+          <div className="divide-y divide-row-rule rounded-xl border border-hairline">
             {searchResults.length === 0 ? (
-              <p className="px-3 py-2 text-sm text-espresso-400">No match.</p>
+              <p className="px-3 py-2 text-sm text-faint">No match.</p>
             ) : (
               searchResults.map((c) => (
                 <div key={c.user_id} className="flex items-center justify-between gap-2 px-3 py-2">
-                  <span className="text-sm text-espresso-800">@{c.nickname}</span>
+                  <span className="text-sm text-ink">@{c.nickname}</span>
                   <button
                     type="button"
                     disabled={isPending}
                     onClick={() => setModerator(c.user_id, true)}
-                    className="rounded-full bg-honey-500 px-3 py-1 text-xs font-bold text-espresso-900"
+                    className="rounded-[11px] bg-signal px-3 py-1 text-xs font-bold text-surface"
                   >
                     Make moderator
                   </button>

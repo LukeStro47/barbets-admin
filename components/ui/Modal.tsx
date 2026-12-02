@@ -21,9 +21,9 @@ export function Modal({ onClose, children }: { onClose: () => void; children: Re
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-espresso-950/40 px-5" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-5" onClick={onClose}>
       <div
-        className={cn('w-full max-w-sm space-y-3 rounded-2xl bg-paper-white p-5 shadow-xl')}
+        className={cn('w-full max-w-sm space-y-3 rounded-[26px] border border-hairline bg-surface p-5 shadow-[0_1px_2px_rgba(12,16,24,0.04)]')}
         onClick={(e) => e.stopPropagation()}
       >
         {children}
