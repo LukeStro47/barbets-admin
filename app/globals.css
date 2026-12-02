@@ -1,49 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  /* The main app's "Ledger" system (BarBets repo: app/globals.css and DESIGN.md), copied token for
+     token so the console reads as the same product. Plus Jakarta Sans for anything you read, IBM
+     Plex Mono for anything you compare (counts, rates, codes, dates in tables). */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Same palette as the main app (app/globals.css there) for brand consistency, trimmed to the
-     tokens this staff tool actually uses — no animation keyframes, no PWA-specific variables. */
-  --color-paper: #faf6ef;
-  --color-paper-dim: #f3ecdf;
-  --color-paper-white: #fffdf9;
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-rule: #eef0f4;
+  --color-hairline: #e7eaef;
+  --color-dash: #cfd6e2;
+  --color-faint: #8a929f; /* eyebrows, timestamps, chevrons only, never body copy */
+  --color-muted: #5a6373;
+  --color-ink: #0c1018;
 
-  --color-espresso-950: #1c130d;
-  --color-espresso-900: #2c1f17;
-  --color-espresso-800: #3b2a20;
-  --color-espresso-700: #4a3629;
-  --color-espresso-600: #5c4335;
-  --color-espresso-500: #705441;
-  --color-espresso-400: #8c6f5c;
-  --color-espresso-300: #ab9078;
-  --color-espresso-200: #cbb6a2;
-  --color-espresso-100: #e4d8cc;
-  --color-espresso-50: #f2eae1;
+  --color-signal: #2d55f5; /* the one accent: what is live and what you can act on */
+  --color-signal-deep: #1f3fc4;
+  --color-signal-tint: #eef2ff;
+  --color-on-ink: #6b8cff; /* signal lifted for use on the ink background only */
 
-  --color-honey-900: #7a4f0f;
-  --color-honey-800: #925e13;
-  --color-honey-700: #ac6f18;
-  --color-honey-600: #c7841f;
-  --color-honey-500: #e8a33d;
-  --color-honey-400: #edb35c;
-  --color-honey-300: #f1c480;
-  --color-honey-200: #f6d8a8;
-  --color-honey-100: #fae7cb;
-  --color-honey-50: #fdf3e6;
+  --color-gain: #0b8a5b;
+  --color-gain-bg: #e8f6ef;
+  --color-gain-line: #cbe8da;
 
-  --color-success-700: #4f6b41;
-  --color-success-500: #6b8f5a;
-  --color-success-100: #e9f0e3;
-  --color-danger-700: #96392a;
-  --color-danger-500: #c1503d;
-  --color-danger-100: #f7e6e1;
+  --color-alert: #c8392c;
+  --color-alert-bg: #fff6f5;
+  --color-alert-line: #f6d9d5;
+
+  --color-disabled-bg: #eef0f4;
+  --color-disabled-ink: #a8b0bd;
+
+  --color-tile: #f1f3f7;
+  --color-wash: #fafbfc;
+  --color-row-rule: #f4f6f8;
+  --color-edge: #dfe4ee;
+  --color-signal-wash: #f7f9ff;
+  --color-signal-line: #e3e9ff;
+  --color-signal-edge: #d9e1ff;
+  --color-signal-ink: #3b4a6b;
 }
 
 @layer base {
   body {
-    background-color: var(--color-paper);
-    color: var(--color-espresso-800);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 }

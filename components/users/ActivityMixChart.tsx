@@ -10,9 +10,9 @@ const MIX_LABEL: Record<ActivityMixRow['mix_type'], string> = {
 const MIX_ORDER: ActivityMixRow['mix_type'][] = ['bettor_and_creator', 'bettor_only', 'creator_or_sponsor', 'joiner_never_bets'];
 const MIX_COLOR: Record<ActivityMixRow['mix_type'], string> = {
   bettor_and_creator: '#2a78d6',
-  bettor_only: '#e8a33d',
-  creator_or_sponsor: '#eb6834',
-  joiner_never_bets: '#cbb6a2',
+  bettor_only: '#2d55f5',
+  creator_or_sponsor: '#c8392c',
+  joiner_never_bets: '#cfd6e2',
 };
 
 /** A simple proportional bar list rather than a pie -- four categories, no need for
@@ -22,7 +22,7 @@ export function ActivityMixChart({ rows }: { rows: ActivityMixRow[] }) {
   const total = rows.reduce((sum, r) => sum + r.user_count, 0);
 
   if (total === 0) {
-    return <p className="text-sm text-espresso-400">No active members in this window.</p>;
+    return <p className="text-sm text-faint">No active members in this window.</p>;
   }
 
   return (
@@ -33,12 +33,12 @@ export function ActivityMixChart({ rows }: { rows: ActivityMixRow[] }) {
         return (
           <div key={type} className="flex flex-col gap-1">
             <div className="flex items-baseline justify-between text-[12.5px]">
-              <span className="font-bold text-espresso-800">{MIX_LABEL[type]}</span>
-              <span className="text-espresso-400">
+              <span className="font-bold text-ink">{MIX_LABEL[type]}</span>
+              <span className="text-faint">
                 {count} &middot; {pct}%
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-espresso-50">
+            <div className="h-2 overflow-hidden rounded-full bg-tile">
               <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: MIX_COLOR[type] }} />
             </div>
           </div>

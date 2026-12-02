@@ -5,10 +5,7 @@ import { sendAdminBroadcast } from '@/lib/actions/admin-tools';
 import { Button } from '@/components/ui/Button';
 import { BellIcon } from '@/components/ui/icons';
 
-const inputClasses =
-  'w-full rounded-xl border border-espresso-200 bg-paper-dim px-3.5 py-[11px] text-[15px] text-espresso-900 focus:border-honey-500 focus:outline-none focus:ring-2 focus:ring-honey-200';
-const selectClasses = `${inputClasses} font-semibold`;
-const labelClasses = 'block text-[11px] font-bold tracking-[0.1em] text-espresso-400 uppercase';
+import { inputClasses, selectClasses, labelClasses } from '@/lib/formStyles';
 
 interface GroupOption {
   id: string;
@@ -96,7 +93,7 @@ export function AdminBroadcastForm({ groups }: { groups: GroupOption[] }) {
   }, [templateIndex]);
 
   if (groups.length === 0) {
-    return <p className="text-sm text-espresso-400">No groups to broadcast to yet.</p>;
+    return <p className="text-sm text-faint">No groups to broadcast to yet.</p>;
   }
 
   const placeholders = isCustom ? [] : extractPlaceholders(template.body);
@@ -122,10 +119,10 @@ export function AdminBroadcastForm({ groups }: { groups: GroupOption[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {error && <p className="text-sm text-danger-700">{error}</p>}
-      {sent && <p className="text-sm font-semibold text-success-700">Queued — lands within a minute.</p>}
+      {error && <p className="text-sm text-alert">{error}</p>}
+      {sent && <p className="text-sm font-semibold text-gain">Queued — lands within a minute.</p>}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label className={labelClasses}>Group</label>
           <select value={groupId} onChange={(e) => setGroupId(e.target.value)} className={selectClasses}>
@@ -155,7 +152,7 @@ export function AdminBroadcastForm({ groups }: { groups: GroupOption[] }) {
         <select
           value={templateIndex}
           onChange={(e) => setTemplateIndex(Number(e.target.value))}
-          className={`${selectClasses} border-honey-500 bg-honey-50`}
+          className={`${selectClasses} border-signal bg-signal-tint`}
         >
           {TEMPLATES.map((t, i) => (
             <option key={t.label} value={i}>
@@ -185,7 +182,7 @@ export function AdminBroadcastForm({ groups }: { groups: GroupOption[] }) {
       ) : (
         <>
           {placeholders.length > 0 && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {placeholders.map((p) => (
                 <label key={p} className="flex flex-col gap-1.5">
                   <span className={labelClasses}>{PLACEHOLDER_LABELS[p] ?? p}</span>
@@ -198,13 +195,13 @@ export function AdminBroadcastForm({ groups }: { groups: GroupOption[] }) {
               ))}
             </div>
           )}
-          <div className="flex gap-3 rounded-2xl bg-[linear-gradient(158deg,#3b2a20,#1c130d)] p-4">
-            <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-[rgba(232,163,61,0.18)] text-honey-500">
+          <div className="flex gap-3 rounded-2xl bg-ink p-4">
+            <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-[rgba(45,85,245,0.18)] text-signal">
               <BellIcon className="h-[18px] w-[18px]" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[13.5px] font-bold text-paper-white">{group?.name}</span>
-              <span className="block text-[13.5px] leading-[1.45] text-espresso-100">{assembledBody}</span>
+              <span className="block text-[13.5px] font-bold text-surface">{group?.name}</span>
+              <span className="block text-[13.5px] leading-[1.45] text-hairline">{assembledBody}</span>
             </span>
           </div>
         </>

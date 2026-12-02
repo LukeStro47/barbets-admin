@@ -26,8 +26,8 @@ export default async function GroupsPage() {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="text-[34px] font-extrabold tracking-[-0.03em] text-espresso-950">Groups</h1>
-        <p className="max-w-[900px] text-[13.5px] leading-[1.6] text-espresso-500">
+        <h1 className="text-[26px] font-extrabold sm:text-[34px] tracking-[-0.03em] text-ink">Groups</h1>
+        <p className="max-w-[900px] text-[13.5px] leading-[1.6] text-muted">
           Private groups only &mdash; Sports, Weather, and other public groups are pipeline-driven or directory-joined, not a signal of
           whether a real friend group is still coming back. &quot;Active&quot; here matches the same 14-day market-and-bet rule the
           Overview page uses; Cooling and Stale extend it into a 15-90 day trailing read instead of stopping at a binary yes/no.
@@ -36,24 +36,24 @@ export default async function GroupsPage() {
 
       <Card>
         <CardHeader>
-          <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Lifecycle states</h2>
-          <p className="mt-[3px] text-[12.5px] text-espresso-400">What an average group in each state actually looks like.</p>
+          <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Lifecycle states</h2>
+          <p className="mt-[3px] text-[12.5px] text-faint">What an average group in each state actually looks like.</p>
         </CardHeader>
         {states.error || benchmarks.error ? (
-          <p className="text-sm text-danger-700">{states.error ?? benchmarks.error}</p>
+          <p className="text-sm text-alert">{states.error ?? benchmarks.error}</p>
         ) : (
           <LifecycleStateBoard benchmarks={benchmarks.data ?? []} conversion={conversion.data ?? null} />
         )}
       </Card>
 
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Size vs. engagement</h2>
-            <p className="mt-[3px] text-[12.5px] text-espresso-400">Each dot is one group: member count vs. bets per member per week.</p>
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Size vs. engagement</h2>
+            <p className="mt-[3px] text-[12.5px] text-faint">Each dot is one group: member count vs. bets per member per week.</p>
           </CardHeader>
           {sizeEngagement.error ? (
-            <p className="text-sm text-danger-700">{sizeEngagement.error}</p>
+            <p className="text-sm text-alert">{sizeEngagement.error}</p>
           ) : (
             <GroupSizeEngagementScatter rows={sizeEngagement.data ?? []} />
           )}
@@ -61,20 +61,20 @@ export default async function GroupsPage() {
 
         <Card>
           <CardHeader>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">Group retention cohorts</h2>
-            <p className="mt-[3px] text-[12.5px] text-espresso-400">
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Group retention cohorts</h2>
+            <p className="mt-[3px] text-[12.5px] text-faint">
               Each row is a group-creation week; each column is the percent still active N weeks later.
             </p>
           </CardHeader>
-          {cohorts.error ? <p className="text-sm text-danger-700">{cohorts.error}</p> : <GroupRetentionCohortGrid rows={cohorts.data ?? []} />}
+          {cohorts.error ? <p className="text-sm text-alert">{cohorts.error}</p> : <GroupRetentionCohortGrid rows={cohorts.data ?? []} />}
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <h2 className="text-[11px] font-bold tracking-[0.14em] text-espresso-400 uppercase">All private groups</h2>
+          <h2 className="text-[11px] font-bold tracking-[0.14em] text-faint uppercase">All private groups</h2>
         </CardHeader>
-        {states.error ? <p className="text-sm text-danger-700">{states.error}</p> : <GroupsTable rows={states.data ?? []} />}
+        {states.error ? <p className="text-sm text-alert">{states.error}</p> : <GroupsTable rows={states.data ?? []} />}
       </Card>
     </>
   );

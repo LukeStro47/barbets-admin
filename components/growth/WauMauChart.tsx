@@ -19,19 +19,19 @@ export function WauMauChart({ data }: { data: WauMauWeek[] }) {
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#e4d8cc" strokeDasharray="3 3" />
+          <CartesianGrid vertical={false} stroke="#e7eaef" strokeDasharray="3 3" />
           <XAxis
             dataKey="week"
-            tick={{ fontSize: 11, fill: '#8c6f5c' }}
-            axisLine={{ stroke: '#cbb6a2' }}
+            tick={{ fontSize: 11, fill: '#8a929f' }}
+            axisLine={{ stroke: '#cfd6e2' }}
             tickLine={false}
             minTickGap={24}
           />
-          <YAxis tick={{ fontSize: 11, fill: '#8c6f5c' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
-          <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e4d8cc', fontSize: 12 }} labelStyle={{ color: '#3b2a20', fontWeight: 600 }} />
+          <YAxis tick={{ fontSize: 11, fill: '#8a929f' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
+          <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e7eaef', fontSize: 12 }} labelStyle={{ color: '#0c1018', fontWeight: 600 }} />
           <Legend wrapperStyle={{ fontSize: 12 }} iconType="plainline" />
           <Line type="monotone" dataKey="WAU" stroke="#2a78d6" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
-          <Line type="monotone" dataKey="MAU" stroke="#eb6834" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+          <Line type="monotone" dataKey="MAU" stroke="#c8392c" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>

@@ -13,11 +13,11 @@ export function MultiGroupHistogram({ buckets }: { buckets: MultiGroupBucket[] }
     <div className="h-56">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#e4d8cc" strokeDasharray="3 3" />
-          <XAxis dataKey="bucket" tick={{ fontSize: 11, fill: '#8c6f5c' }} axisLine={{ stroke: '#cbb6a2' }} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: '#8c6f5c' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
-          <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e4d8cc', fontSize: 12 }} labelStyle={{ color: '#3b2a20', fontWeight: 600 }} />
-          <Bar dataKey="users" fill="#e8a33d" radius={[6, 6, 0, 0]} />
+          <CartesianGrid vertical={false} stroke="#e7eaef" strokeDasharray="3 3" />
+          <XAxis dataKey="bucket" tick={{ fontSize: 11, fill: '#8a929f' }} axisLine={{ stroke: '#cfd6e2' }} tickLine={false} />
+          <YAxis tick={{ fontSize: 11, fill: '#8a929f' }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
+          <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e7eaef', fontSize: 12 }} labelStyle={{ color: '#0c1018', fontWeight: 600 }} />
+          <Bar dataKey="users" fill="#2d55f5" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
